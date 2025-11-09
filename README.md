@@ -1,36 +1,127 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📚 Изучение Слов
 
-## Getting Started
+Современное Progressive Web App (PWA) для изучения иностранных слов с системой интервальных повторений.
 
-First, run the development server:
+## ✨ Возможности
+
+- 📱 **PWA** - Работает офлайн, устанавливается как нативное приложение
+- 🔄 **Интервальные повторения** - Умная система на основе алгоритма SM-2
+- 👆 **Свайпы карточек** - Влево (не знаю) / Вправо (знаю) с плавным окрашиванием фона всего приложения (красный/зелёный)
+- 🖼️ **Картинки к словам** - Добавляйте изображения (загрузка файла, URL или фото с камеры)
+- 📝 **Таблица с редактированием** - Нажмите на ячейку для редактирования прямо в таблице
+- 💾 **Локальное хранение** - Все данные (включая изображения в base64) сохраняются в браузере
+- 📱 **Мобильная адаптация** - Идеально работает на телефонах и планшетах
+- 🎨 **Современный UI** - Красивый интерфейс с shadcn/ui
+- 🌙 **Темная тема** - Поддержка светлой и темной темы
+
+## 🚀 Быстрый старт
+
+### Разработка
 
 ```bash
+# Установка зависимостей
+npm install
+
+# Запуск в режиме разработки
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Откройте [http://localhost:3000](http://localhost:3000) в браузере.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Сборка для продакшена
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## 🌐 Деплой на Vercel
 
-To learn more about Next.js, take a look at the following resources:
+1. Пушим код в GitHub репозиторий
+2. Заходим на [vercel.com](https://vercel.com)
+3. Импортируем проект из GitHub
+4. Vercel автоматически определит настройки Next.js
+5. Нажимаем Deploy!
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Быстрый деплой через CLI
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm install -g vercel
+vercel
+```
 
-## Deploy on Vercel
+## 📖 Как использовать
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Изучение слов
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Добавьте слова** - Нажмите "Добавить слово" и введите:
+   - Слово на иностранном языке
+   - Перевод
+   - Описание (опционально)
+   - Картинку: 
+     - 📷 Сфотографируйте с камеры
+     - 📁 Загрузите файл
+     - 🔗 Вставьте URL
+2. **Свайпайте карточки** - Вправо если знаете слово (фон становится зелёным), влево если не знаете (фон становится красным)
+3. **Нажмите на карточку** - чтобы увидеть перевод и изображение
+4. **Следите за фоном** - Весь экран плавно окрашивается в зависимости от вашего ответа
+5. **Система повторений** - Слова, которые вы не знаете, будут показываться чаще
+
+### Управление словами
+
+- Переключитесь на вкладку **"Таблица слов"**
+- **Нажмите на любую ячейку** для редактирования (слово, перевод, описание)
+- **Enter** для сохранения, **Esc** для отмены
+- Миниатюры изображений отображаются в первой колонке
+- Удаляйте ненужные слова
+- Просматривайте статистику по каждому слову
+
+### PWA установка
+
+На мобильном устройстве:
+- **iOS**: Safari → Поделиться → "На экран Домой"
+- **Android**: Chrome → Меню → "Установить приложение"
+
+На десктопе:
+- Chrome/Edge: Иконка установки в адресной строке
+
+## 🛠 Технологии
+
+- **Next.js 16** - React фреймворк
+- **TypeScript** - Типизация
+- **Tailwind CSS** - Стили
+- **shadcn/ui** - UI компоненты
+- **Framer Motion** - Анимации и свайпы
+- **next-pwa** - PWA поддержка
+- **localStorage** - Хранение данных
+
+## 📱 Особенности мобильной версии
+
+- Адаптивный дизайн для всех размеров экранов
+- Touch-friendly интерфейс
+- Оптимизированные размеры карточек
+- Компактная таблица с удобным редактированием
+
+## 🔧 Настройка
+
+### Изменение цветов темы
+
+Отредактируйте файл `app/globals.css` и `public/manifest.json` для изменения цветовой схемы.
+
+### Настройка алгоритма повторений
+
+Параметры алгоритма находятся в файле `lib/spaced-repetition.ts`:
+- `easeFactor` - Фактор легкости (начальное значение 2.5)
+- `interval` - Интервалы повторений
+
+## 📄 Лицензия
+
+MIT
+
+## 🤝 Вклад
+
+Форкните проект и создавайте Pull Request'ы!
+
+---
+
+Создано с ❤️ для эффективного изучения языков
